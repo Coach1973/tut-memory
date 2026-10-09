@@ -338,6 +338,27 @@ button{font-family:inherit;cursor:pointer;}
 .wish textarea{resize:vertical;min-height:84px;}
 .wish .btn{width:100%;}
 .wish-out{min-height:1.6em;margin:12px 0 0;font-size:14px;color:var(--ink-green);text-align:center;}
+.res-card{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;color:inherit;text-decoration:none;cursor:pointer;}
+.res-card:focus-visible{outline:3px solid var(--note-yellow);outline-offset:3px;}
+.res-card[aria-expanded="true"]{background:rgba(255,253,247,.18);border-style:solid;}
+.res-more{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--note-yellow);}
+.res-panel{margin:-26px 0 52px;padding:28px 26px;border:1.5px solid rgba(255,253,247,.5);border-radius:10px;background:rgba(255,253,247,.1);}
+.res-panel[hidden]{display:none;}
+.res-panel h4{font-family:var(--serif);font-weight:900;font-size:20px;color:var(--note-yellow);margin:0 0 4px;}
+.res-panel .rp-sub{font-size:14px;color:rgba(255,253,247,.8);margin:0 0 18px;}
+.res-panel .soon{font-family:var(--serif);font-weight:900;font-size:20px;text-align:center;padding:18px 0;color:#FFFDF7;}
+.biz-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 22px;}
+.biz-list li{display:flex;gap:12px;align-items:baseline;padding:10px 4px;border-bottom:1px dashed rgba(255,253,247,.3);}
+.biz-list .no{font-family:var(--serif);font-weight:900;color:var(--note-yellow);min-width:2ch;text-align:right;}
+.biz-list .nm{font-weight:900;font-size:17px;color:#FFFDF7;}
+.biz-list .tt{display:block;font-size:13.5px;color:rgba(255,253,247,.8);line-height:1.5;}
+.join-btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
+.btn-support{background:#FFFDF7;color:var(--accent);}
+.btn-support.pop{animation:supportPop .35s ease;}
+@keyframes supportPop{50%{transform:scale(1.07);}}
+.support-count{margin:16px 0 0;font-size:18px;color:#FFFDF7;}
+.support-count b{font-family:var(--serif);font-size:30px;color:var(--note-yellow);font-variant-numeric:tabular-nums;}
+@media (max-width:760px){.biz-list{grid-template-columns:1fr;}.btn-join{width:100%;padding:16px 20px;}.res-panel{margin-top:-30px;}}
 /* ============ Modal ============ */
 .modal-mask{position:fixed;inset:0;background:rgba(20,26,38,.55);z-index:200;display:none;
   align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);}
@@ -689,28 +710,36 @@ button{font-family:inherit;cursor:pointer;}
     <div class="sec-head reveal" data-lvt-eid="c7219a304b">
       <span class="eyebrow" style="color:var(--note-yellow);" data-lvt-eid="6a52c6a4f8">#Join TUT Alumni</span>
       <h2 data-lvt-eid="c71e7df155">加入南應校友會，把校園的溫暖帶進職場</h2>
-      <p class="sub" data-lvt-eid="61a0d1ea0a">校友會擁有豐富的外部資源與商務團隊資源，等你回來一起用</p>
+      <p class="sub" data-lvt-eid="61a0d1ea0a">2027 年台南校友會理事長候選人陳佩君，即將為校友們提供的外部資源</p>
     </div>
     <div class="res-grid reveal" data-lvt-eid="505f55d285">
-      <div class="res-card" data-lvt-eid="63cc78929e">
+      <button type="button" class="res-card" id="resExt" aria-expanded="false" aria-controls="resPanel" data-lvt-eid="63cc78929e">
         <span class="ic" data-lvt-eid="536f30e9f2">🌐</span>
         <h3 data-lvt-eid="2773666856">外部產業資源鏈結</h3>
         <p data-lvt-eid="fbe599eac3">產業論壇、企業參訪、會員專屬優惠，把校園人脈延伸成職涯籌碼。</p>
-      </div>
-      <div class="res-card" data-lvt-eid="6916f61b90">
+        <span class="res-more">點開看看 ›</span>
+      </button>
+      <button type="button" class="res-card" id="resBiz" aria-expanded="false" aria-controls="resPanel" data-lvt-eid="6916f61b90">
         <span class="ic" data-lvt-eid="94de9597f7">🤝</span>
         <h3 data-lvt-eid="04aacfd6c0">專屬商務團隊資源</h3>
         <p data-lvt-eid="1a43f46531">商務媒合、經營諮詢、合作案對接，校友的生意，優先找校友。</p>
-      </div>
-      <div class="res-card" data-lvt-eid="6692c39665">
+        <span class="res-more">點開看有哪些夥伴 ›</span>
+      </button>
+      <a class="res-card" href="https://event.bymyway.com/tut/" target="_blank" rel="noopener" data-lvt-eid="6692c39665">
         <span class="ic" data-lvt-eid="d4863b4ff6">💛</span>
         <h3 data-lvt-eid="d4937158d7">終身校友網絡</h3>
         <p data-lvt-eid="555e2d8a79">海內外分會、歷屆同學聯絡網，一入會，就是一輩子的南應人。</p>
-      </div>
+        <span class="res-more">前往校友會召集令 ›</span>
+      </a>
     </div>
+    <div class="res-panel" id="resPanel" hidden aria-live="polite"></div>
     <div class="join-cta-wrap reveal" data-lvt-eid="58d58098f7">
-      <button class="btn-join" id="joinBtn" data-lvt-eid="dfbbddbcaf">立即加入校友會</button>
-      <p class="join-real-note">點按鈕會開啟「校友會召集令」報名頁，填姓名與電話只要 30 秒</p>
+      <div class="join-btns">
+        <button class="btn-join" id="joinBtn" data-lvt-eid="dfbbddbcaf">立即加入校友會</button>
+        <button class="btn-join btn-support" id="supportBtn" type="button" aria-label="支持陳佩君競選理事長，目前按讚數">支持陳佩君競選理事長</button>
+      </div>
+      <p class="support-count" id="supportCount" aria-live="polite">❤️ <b id="supportNum">—</b> 個讚</p>
+      <p class="join-real-note">「立即加入校友會」會開啟「校友會召集令」報名頁，填姓名與電話只要 30 秒</p>
       <form class="join-form" id="joinForm" novalidate="" data-lvt-eid="4c985b85ba">
         <div class="join-grid" data-lvt-eid="ef23ae7e7c">
           <div class="field" data-lvt-eid="e803ab5d36"><label for="jName" data-lvt-eid="d6fcde0927">姓名</label><input type="text" id="jName" placeholder="你的大名" autocomplete="name" data-lvt-eid="74c230db8e"></div>
@@ -1137,6 +1166,61 @@ $('#wishForm').addEventListener('submit',function(e){
       }else{out.textContent=(d&&d.error)||'送出沒成功，請稍後再試';}
     }).catch(function(){btn.disabled=false;out.textContent='網路不太穩，請稍後再試';});
 });
+
+/* ---------- 校友會資源：商務團隊名單、支持陳佩君（2026-10-10） ---------- */
+/* 商務團隊名單：以後要增加人，直接在這個陣列後面加一行 ['名字','頭銜／單位'] 就會出現在頁面上 */
+var BIZ_TEAM=[
+  ['林志和','智匯保經一處副總'],
+  ['林家旭','台灣形象設計發展協會'],
+  ['林士偉','台南文創協會'],
+  ['李中閔','網紅部落客聯盟協會理事'],
+  ['鄭儷絲','中華網紅協會理事長'],
+  ['劉雅萍','台南市台灣世界旗袍文化推展聯合會理事長'],
+  ['陳彥玲','全球健康發展協會'],
+  ['施正義','彰化縣網路購物服務人員職業工會理事長'],
+  ['謝志賓','新媒體影音發展協會'],
+  ['陳美芬','職能發展協會理事長'],
+  ['林丁禾','藝術商務顧問'],
+  ['吳日勤','東倫敦大學藝術博士'],
+  ['李瑞惠','有限責任台灣區綠能作物運銷合作社'],
+  ['李崇源','台南市鳳凰青溪婦女協會'],
+  ['楊仟慧','國際同濟會台灣總會金駝分會藝術總監'],
+  ['阿樂老師','可成音樂文化有限公司'],
+  ['江睿翔','山田聯誼會51屆秘書長']
+];
+(function(){
+  var panel=$('#resPanel'),bExt=$('#resExt'),bBiz=$('#resBiz'),openKey='';
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var HTML={
+    ext:function(){return '<p class="soon">敬請期待，龐大資源正在連結中</p>';},
+    biz:function(){
+      return '<h4>專屬商務團隊資源</h4><p class="rp-sub">目前已有 '+BIZ_TEAM.length+' 位夥伴，之後還會持續增加</p><ol class="biz-list" style="list-style:none">'+
+        BIZ_TEAM.map(function(p,i){return '<li><span class="no">'+(i+1)+'</span><span><span class="nm">'+esc(p[0])+'</span><span class="tt">'+esc(p[1])+'</span></span></li>';}).join('')+'</ol>';
+    }
+  };
+  function toggle(key,btn){
+    var willOpen=openKey!==key;
+    bExt.setAttribute('aria-expanded','false');bBiz.setAttribute('aria-expanded','false');
+    if(!willOpen){openKey='';panel.hidden=true;return;}
+    openKey=key;panel.innerHTML=HTML[key]();panel.hidden=false;
+    btn.setAttribute('aria-expanded','true');
+    panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  bExt.addEventListener('click',function(){toggle('ext',bExt);});
+  bBiz.addEventListener('click',function(){toggle('biz',bBiz);});
+
+  /* 支持陳佩君：不記 IP、不限次數，按一下加一；先讓畫面跳動，再通知伺服器 */
+  var API='/api/works/counter/tut-memory/support-peijun',num=$('#supportNum'),btn=$('#supportBtn'),n=null;
+  function show(){num.textContent=(n===null)?'—':n.toLocaleString('en-US');}
+  fetch(API).then(function(r){return r.json();}).then(function(d){if(d&&d.ok){n=d.n;show();}}).catch(function(){});
+  btn.addEventListener('click',function(){
+    n=(n===null?0:n)+1;show();
+    btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
+    fetch(API,{method:'POST'}).then(function(r){return r.json();}).then(function(d){
+      if(d&&d.ok&&typeof d.n==='number'&&d.n>n){n=d.n;show();}   /* 別人也在按時，跟上伺服器的總數 */
+    }).catch(function(){});
+  });
+})();
 
 /* ---------- Section 6 入會 ---------- */
 var joined=false;
