@@ -351,6 +351,9 @@ button{font-family:inherit;cursor:pointer;}
 .biz-list .no{font-family:var(--serif);font-weight:900;color:var(--note-yellow);min-width:2ch;text-align:right;}
 .biz-list .nm{font-weight:900;font-size:17px;color:#FFFDF7;}
 .biz-list .tt{display:block;font-size:13.5px;color:rgba(255,253,247,.8);line-height:1.5;}
+.biz-list a.nm{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--note-yellow);}
+.biz-list a.nm:hover,.biz-list a.tt-go:hover{color:var(--note-yellow);}
+.biz-list a.tt-go{color:var(--note-yellow);text-decoration:none;font-weight:700;white-space:nowrap;}
 .join-btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
 .btn-support{background:#FFFDF7;color:var(--accent);}
 .btn-support.pop{animation:supportPop .35s ease;}
@@ -1198,27 +1201,27 @@ $('#wishForm').addEventListener('submit',function(e){
 /* ---------- 校友會資源：商務團隊名單、支持陳佩君（2026-10-10） ---------- */
 /* 商務團隊名單：以後要增加人，直接在這個陣列後面加一行 ['名字','頭銜／單位'] 就會出現在頁面上 */
 var BIZ_TEAM=[
-  ['林志和','智匯保經一處副總'],
+  ['林士民','台南文創協會'],
   ['林家旭','台灣形象設計發展協會'],
-  ['林士偉','台南文創協會'],
   ['李中閔','網紅部落客聯盟協會理事'],
-  ['鄭儷絲','中華網紅協會理事長'],
+  ['鄭儷絲','中華網紅協會理事長','https://event.bymyway.com/cica/'],
   ['劉雅萍','台南市台灣世界旗袍文化推展聯合會理事長'],
-  ['陳彥玲','全球健康發展協會'],
+  ['陳彥玲','全球健康發展協會','https://northern-tw.netlify.app/'],
   ['施正義','彰化縣網路購物服務人員職業工會理事長'],
-  ['謝志賓','新媒體影音發展協會'],
+  ['謝志賓','新媒體影音發展協會','https://event.bymyway.com/curated/nmda/'],
   ['陳美芬','職能發展協會理事長'],
-  ['林丁禾','藝術商務顧問'],
+  ['林丁禾','藝術商務顧問','https://event.bymyway.com/curated/art-lab/'],
   ['吳日勤','東倫敦大學藝術博士'],
   ['李瑞惠','有限責任台灣區綠能作物運銷合作社'],
   ['李崇源','台南市鳳凰青溪婦女協會'],
   ['楊仟慧','國際同濟會台灣總會金駝分會藝術總監'],
   ['阿樂老師','可成音樂文化有限公司'],
-  ['江睿翔','山田聯誼會51屆秘書長']
+  ['江睿翔','山田聯誼會51屆秘書長'],
+  ['林志和','智匯保經一處副總']
 ];
 /* 外部產業資源連結：以後要增加，在這個陣列後面加一行 ['名稱','一句說明（可留空）','網址'] */
 var EXT_LINKS=[
-  ['i大台南策展中心','我們免費幫校友們上架你的店家或個人品牌頁面。','https://event.bymyway.com/tainan-shangquan/'],
+  ['大台南策展中心','我們免費幫校友們上架你的店家或個人品牌頁面。','https://event.bymyway.com/tainan-shangquan/'],
   ['AI 百人導師團隊','將為校友們引薦各方 AI 高手。','https://mentor100.bymyway.com/'],
   ['大樹小講','我們將舉辦各式各樣的講座，來協助大家獲得自我成長的資源。','https://event.bymyway.com/bigtree/'],
   ['海餅乾俱樂部','我們將用海餅乾的精神來發揚光大南應校友會。','https://event.bymyway.com/seabiscuit20/#home'],
@@ -1236,7 +1239,7 @@ var EXT_LINKS=[
     },
     biz:function(){
       return '<h4>專屬商務團隊資源</h4><p class="rp-sub">目前已有 '+BIZ_TEAM.length+' 位夥伴，之後還會持續增加</p><ol class="biz-list" style="list-style:none">'+
-        BIZ_TEAM.map(function(p,i){return '<li><span class="no">'+(i+1)+'</span><span><span class="nm">'+esc(p[0])+'</span><span class="tt">'+esc(p[1])+'</span></span></li>';}).join('')+'</ol>';
+        BIZ_TEAM.map(function(p,i){var nm=p[2]?'<a class="nm" href="'+esc(p[2])+'" target="_blank" rel="noopener">'+esc(p[0])+'</a>':'<span class="nm">'+esc(p[0])+'</span>';return '<li><span class="no">'+(i+1)+'</span><span>'+nm+'<span class="tt">'+esc(p[1])+(p[2]?'<a class="tt-go" href="'+esc(p[2])+'" target="_blank" rel="noopener"> ‧ 前往看看 ›</a>':'')+'</span></span></li>';}).join('')+'</ol>';
     }
   };
   function toggle(key,btn){
