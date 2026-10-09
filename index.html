@@ -328,6 +328,16 @@ button{font-family:inherit;cursor:pointer;}
   font-weight:900;font-size:16px;transform:rotate(3deg);box-shadow:0 3px 6px rgba(35,48,74,.2);}
 .stamp span{background:var(--accent);width:calc(100% - 10px);height:calc(100% - 10px);display:flex;align-items:center;justify-content:center;border:1.5px dashed rgba(255,253,247,.7);}
 
+.talk .want-count{font-size:14px;color:var(--ink-green);margin:auto 0 12px;min-height:1.6em;}
+.talk .want-count b{font-size:22px;font-weight:900;color:var(--accent);}
+.talk .btn{margin-top:0;}
+.wish{max-width:640px;margin:40px auto 0;background:var(--paper);border:1.5px dashed rgba(110,98,86,.5);border-radius:10px;padding:26px 24px;box-shadow:var(--shadow);position:relative;}
+.wish h3{font-family:var(--serif);font-weight:900;font-size:20px;margin:0 0 6px;color:var(--fg);}
+.wish-sub{font-size:14px;color:var(--muted);margin:0 0 14px;}
+.wish textarea,.wish input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;margin-bottom:12px;border:1.5px solid rgba(110,98,86,.4);border-radius:6px;background:#FFFDF7;color:var(--fg);}
+.wish textarea{resize:vertical;min-height:84px;}
+.wish .btn{width:100%;}
+.wish-out{min-height:1.6em;margin:12px 0 0;font-size:14px;color:var(--ink-green);text-align:center;}
 /* ============ Modal ============ */
 .modal-mask{position:fixed;inset:0;background:rgba(20,26,38,.55);z-index:200;display:none;
   align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);}
@@ -466,8 +476,7 @@ button{font-family:inherit;cursor:pointer;}
     <div class="nav-links" id="navLinks" data-lvt-eid="6d90ceab99">
       <a href="#wall" data-lvt-eid="dd2c07ca13">記憶牆</a>
       <a href="#timeline" data-lvt-eid="b51e2175d5">時光走廊</a>
-      <a href="#vote" data-lvt-eid="40f42f6fa4">十景投票</a>
-      <a href="#talks" data-lvt-eid="34a123afd3">四場講座</a>
+      <a href="#talks" data-lvt-eid="34a123afd3">講座票選</a>
       <a href="https://event.bymyway.com/tut/" target="_blank" rel="noopener">校友會召集令</a>
       <a href="#join" data-lvt-eid="c231940292">加入校友會</a>
     </div>
@@ -482,12 +491,11 @@ button{font-family:inherit;cursor:pointer;}
     <p class="hero-sub" data-lvt-eid="37783d2f73">那些年在南應之心、鳳凰樹與紅樓宿舍的日子——你，還記得嗎？</p>
     <div class="hero-cta" data-lvt-eid="768418a8e1">
       <a href="#wall" class="btn btn-primary" data-lvt-eid="0363e323e5">貼上我的回憶</a>
-      <a href="#talks" class="btn btn-outline" data-lvt-eid="96cb8dd8d0">報名講座</a>
+      <a href="#talks" class="btn btn-outline" data-lvt-eid="96cb8dd8d0">票選講座主題</a>
     </div>
     <div class="hero-stats" id="heroStats" data-lvt-eid="8a58dc0ecd">
       <div class="stat" data-lvt-eid="2527996ca8"><div class="num" data-count="1268" data-lvt-eid="4416d15867">0</div><div class="lbl" data-lvt-eid="e2be52a046">位校友已上線</div></div>
       <div class="stat" data-lvt-eid="a7c16bd427"><div class="num" data-count="842" data-lvt-eid="47246d4af4">0</div><div class="lbl" data-lvt-eid="b8a5e0f470">則累積回憶</div></div>
-      <div class="stat" data-lvt-eid="5e13a30190"><div class="num" data-count="5320" data-lvt-eid="e79e67edf5">0</div><div class="lbl" data-lvt-eid="568f38f290">十景總票數</div></div>
     </div>
   </div>
   <div class="hero-scroll" data-lvt-eid="123b1dc8f3">滑動展開回憶 ↓</div>
@@ -578,23 +586,6 @@ button{font-family:inherit;cursor:pointer;}
   </div>
 </section>
 
-<!-- ===== Section 3 十景投票 ===== -->
-<section class="section" id="vote" style="background:linear-gradient(180deg, transparent, rgba(232,168,124,.14), transparent);" data-lvt-eid="096c96d4dd">
-  <div class="wrap" data-lvt-eid="2ec509e2da">
-    <div class="sec-head reveal" data-lvt-eid="8ec638a1c0">
-      <span class="postmark" aria-hidden="true">TOP 10<i>TUT</i>SCENES</span>
-      <span class="eyebrow" data-lvt-eid="692d916df8">#Top 10 Scenes</span>
-      <h2 data-lvt-eid="f1315c3953">南應十景 · <span class="circle-mark" data-lvt-eid="5984b793a1">你心中的 No.1</span> 是哪一景？</h2>
-      <p class="sub" data-lvt-eid="0522e2e0f7">點圖片看大圖，點「投他！」投票——每人每景可按一次，票數即時更新（存在你的瀏覽器）</p>
-    </div>
-    <div class="vote-grid reveal" id="voteGrid" data-lvt-eid="1128276af4"><!-- JS 產生 10 張拍立得 --></div>
-    <div class="rank-bar reveal" data-lvt-eid="5ab4ba7b1d">
-      <h3 data-lvt-eid="eefc15f746">目前前三名</h3>
-      <div class="rank-list" id="rankList" data-lvt-eid="d813af7dca"></div>
-    </div>
-  </div>
-</section>
-
 <!-- ===== Section 4 回憶相簿牆 ===== -->
 <section class="section" id="wall" data-lvt-eid="a82b80719c">
   <div class="wrap" data-lvt-eid="c3974efc71">
@@ -655,7 +646,7 @@ button{font-family:inherit;cursor:pointer;}
           </div>
         </div>
         <button type="submit" class="btn btn-primary btn-submit" data-lvt-eid="94b697a526">貼進回憶相簿</button>
-        <p class="form-note" data-lvt-eid="a821fbc144">送出後經校友會審核，通過就會出現在這面牆上，所有校友都看得到；也有機會出現在四場線上講座的直播回憶牆單元</p>
+        <p class="form-note" data-lvt-eid="a821fbc144">送出後經校友會審核，通過就會出現在這面牆上，所有校友都看得到；也有機會出現在之後線上講座的直播回憶牆單元</p>
       </form>
       <div>
         <div class="wall-toolbar">
@@ -670,17 +661,25 @@ button{font-family:inherit;cursor:pointer;}
   </div>
 </section>
 
-<!-- ===== Section 5 四場講座 ===== -->
+<!-- ===== Section 5 講座票選 ===== -->
 <section class="section" id="talks" style="background:linear-gradient(180deg, transparent, rgba(155,196,168,.14), transparent);" data-lvt-eid="01b6afc860">
   <div class="wrap" data-lvt-eid="6919c54ce0">
     <div class="sec-head reveal" data-lvt-eid="a4da5befa6">
       <span class="postmark" aria-hidden="true">ONLINE<i>TUT</i>TALKS</span>
       <span class="eyebrow" data-lvt-eid="d37d0b8c9e">#Online Talks</span>
-      <h2 data-lvt-eid="7c30584522">回來聚聚：<span class="circle-mark" data-lvt-eid="da7f8d5e11">四場線上互動講座</span></h2>
-      <p class="sub" data-lvt-eid="953fd158c0">全互動式——每一場都有投票、提問與連線時段，不是來看簡報的</p>
+      <h2 data-lvt-eid="7c30584522">你最想聽<span class="circle-mark" data-lvt-eid="da7f8d5e11">哪個主題</span>的線上講座？</h2>
+      <p class="sub" data-lvt-eid="953fd158c0">主題由大家決定——投給你最想聽的，也可以告訴我們你想聽什麼</p>
     </div>
-    <div class="talks reveal" id="talkCards" data-lvt-eid="ac72a28c17"><!-- JS 產生 4 張講座卡 --></div>
-    <p class="talks-note reveal" data-lvt-eid="902d0068a6">＊場次時間為暫定，以校友會正式公告為準</p>
+    <div class="talks reveal" id="talkCards" data-lvt-eid="ac72a28c17"><!-- JS 產生 4 張講座主題卡 --></div>
+    <form class="wish reveal" id="wishForm" novalidate>
+      <h3>沒有你想聽的？告訴我們</h3>
+      <p class="wish-sub">想聽什麼、想要什麼樣的講座，都可以寫在這裡，校友會會參考大家的願望來安排。</p>
+      <textarea id="wishText" rows="3" maxlength="200" placeholder="例如：想聽家專時期的老故事、想聽校友創業分享⋯⋯" aria-label="想聽的講座主題"></textarea>
+      <input type="text" id="wishName" maxlength="30" placeholder="怎麼稱呼您（選填）" aria-label="怎麼稱呼您（選填）" autocomplete="name">
+      <input type="text" name="website" id="wishWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
+      <button type="submit" class="btn btn-primary" id="wishBtn">送出我的願望</button>
+      <p class="wish-out" id="wishOut" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -733,29 +732,6 @@ button{font-family:inherit;cursor:pointer;}
   <p><a href="https://event.bymyway.com/tut/" target="_blank" rel="noopener">📣 台南應用科技大學校友會 召集令</a></p>
   <p data-lvt-eid="6f6be142f7"><a href="#top" data-lvt-eid="dc8196b8e2">↑ 返回記憶牆頂端</a></p>
 </footer>
-
-<!-- ===== 報名 Modal ===== -->
-<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle" data-lvt-eid="fbdf019221">
-  <div class="modal" data-lvt-eid="1a8fbef112">
-    <span class="tape tape-green" data-lvt-eid="e05fff121e"></span>
-    <button class="modal-close" id="modalClose" aria-label="關閉" data-lvt-eid="acd5dd044a">✕</button>
-    <div id="modalBody" data-lvt-eid="7548979a98">
-      <h3 id="modalTitle" data-lvt-eid="f14b1d0b4a">講座報名</h3>
-      <p class="m-sub" data-lvt-eid="630fb6c12b">填好資料，上線連結將於行前通知寄給你</p>
-      <form id="regForm" novalidate="" data-lvt-eid="1b20f5338b">
-        <div class="field" data-lvt-eid="a3c820aea2"><label for="rName" data-lvt-eid="9ca3ae132a">姓名</label><input type="text" id="rName" autocomplete="name" data-lvt-eid="cdcde95b63"></div>
-        <div class="field" data-lvt-eid="d712a089de"><label for="rDept" data-lvt-eid="2be001f663">畢業系級</label><input type="text" id="rDept" placeholder="例如：美術系 92 級" data-lvt-eid="62b8ca0f27"></div>
-        <div class="field" data-lvt-eid="98623f787a"><label for="rEmail" data-lvt-eid="d91ab3ac5a">Email</label><input type="email" id="rEmail" autocomplete="email" data-lvt-eid="63756adba5"></div>
-        <div class="field" data-lvt-eid="32ef88d5b9"><label for="rPhone" data-lvt-eid="24bb958753">手機（選填）</label><input type="tel" id="rPhone" autocomplete="tel" data-lvt-eid="09612c8cb3"></div>
-        <div class="field" data-lvt-eid="5388ce20a3">
-          <label data-lvt-eid="1936535281">勾選要參加的場次（可複選）</label>
-          <div class="check-group" id="regChecks" data-lvt-eid="766e880232"></div>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;" data-lvt-eid="c6b840166e">確認報名 ✉️</button>
-      </form>
-    </div>
-  </div>
-</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" data-lvt-eid="a4f47eb7bf"></div>
 
@@ -812,9 +788,8 @@ $$('#navLinks a').forEach(function(a){a.addEventListener('click',function(){
 
 /* ---------- Hero 數字遞增 ---------- */
 function baseStats(){
-  var votes=SCENES.reduce(function(s,x){return s+getVotes(x.id);},0);
   var notes=lsGet('tut_notes',[]);
-  return {alumni:1268, notes:842+notes.length+serverNotes.length, votes:5320+votes-SCENE_BASE_TOTAL};
+  return {alumni:1268, notes:842+notes.length+serverNotes.length};
 }
 function animateNum(el,to){
   var from=parseInt(el.textContent.replace(/\D/g,''),10)||0;
@@ -831,7 +806,7 @@ function animateNum(el,to){
 function refreshStats(animate){
   var s=baseStats();
   var els=$$('#heroStats .num');
-  var vals=[s.alumni,s.notes,s.votes];
+  var vals=[s.alumni,s.notes];
   els.forEach(function(el,i){
     if(animate){animateNum(el,vals[i]);}
     else{el.textContent=vals[i].toLocaleString('en-US');}
@@ -874,7 +849,7 @@ function renderLb(){
 }
 function closeLightbox(){
   $('#lightbox').classList.remove('show');
-  if(!$('#modalMask').classList.contains('show'))document.body.style.overflow='';
+  document.body.style.overflow='';
   $('#lbImg').src='';
 }
 function lbStep(d){
@@ -918,72 +893,6 @@ $$('#tl .tl-node').forEach(function(node){
   });
 });
 
-/* ---------- Section 3 十景投票 ---------- */
-var SCENES=[
-  {id:'s1', name:'南應之心', desc:'學生活動中心前，校園溫暖的核心', img:'images_web/wHjLMX9j11EsU9oW.jpg', base:612},
-  {id:'s2', name:'飛鳥樹', desc:'操場旁，像一隻隨時要起飛的鳥', img:'images_web/mRx90WLTHRHOtlm5.jpg', base:487},
-  {id:'s3', name:'多功能展演中心', desc:'環控永續建築，最醒目的地標', img:'images_web/FaCoffJTd02Uw8zi.jpg', base:530},
-  {id:'s4', name:'紅樓宿舍', desc:'深夜的椅子聲⋯⋯你懂的', img:'images_web/iMMN5nrLUON4T95X.jpg', base:756},
-  {id:'s5', name:'設計大樓', desc:'設計人爆肝創作的聖地', img:'images_web/Dln5Ux7foyG4p26X.jpg', base:643},
-  {id:'s6', name:'鳳凰花道', desc:'畢業季最紅的那條路', img:'images_web/DPt2h40Y1cGC76SR.jpg', base:701},
-  {id:'s7', name:'操場與司令台', desc:'大逃漏、夜跑與情人坡', img:'images_web/jfrrzE8jiYAzqldF.jpg', base:398},
-  {id:'s8', name:'圖書館', desc:'考週搶位與冷氣之戰', img:'images_web/HNBHyjx7pFIy8nVL.jpg', base:452},
-  {id:'s9', name:'學生餐廳', desc:'畢業後最想念的那個味道', img:'images_web/2bZimchZet1V7qgR.jpg', base:578},
-  {id:'s10',name:'你的私房角落', desc:'只有你知道的秘密基地', img:'images_web/VoR0FV0oBl2JcTio.jpg', base:264}
-];
-var SCENE_BASE_TOTAL=SCENES.reduce(function(s,x){return s+x.base;},0);
-var votedMap=lsGet('tut_votes',{});
-function getVotes(id){
-  var sc=null;SCENES.forEach(function(x){if(x.id===id)sc=x;});
-  return sc.base+(votedMap[id]?1:0);
-}
-var CN=['一','二','三','四','五','六','七','八','九','十'];
-function sceneLbItems(){
-  return SCENES.map(function(sc){return {src:sc.img,title:sc.name,desc:sc.desc};});
-}
-function renderScenes(){
-  var grid=$('#voteGrid');grid.innerHTML='';
-  SCENES.forEach(function(sc,i){
-    var voted=!!votedMap[sc.id];
-    var card=document.createElement('article');
-    card.className='polaroid';card.id='card-'+sc.id;
-    card.innerHTML=
-      '<span class="tape'+(i%3===1?' tape-green':(i%3===2?' tape-yellow':''))+'"></span>'+
-      '<div class="scene" role="button" tabindex="0" aria-label="放大檢視'+sc.name+'"><img data-fade src="'+sc.img+'" alt="'+sc.name+'插畫" loading="lazy"></div>'+
-      '<div class="cap"><span class="idx">NO.'+('0'+(i+1)).slice(-2)+'・南應十景</span><h3>'+sc.name+'</h3><p>'+sc.desc+'</p></div>'+
-      '<div class="vote-row"><span class="vote-count" id="vc-'+sc.id+'"><b>'+getVotes(sc.id)+'</b> 票</span>'+
-      '<button class="btn-vote" id="vb-'+sc.id+'"'+(voted?' disabled':'')+' aria-label="投票給'+sc.name+'">'+(voted?'已投下神聖一票 ✓':'投他！')+'</button></div>';
-    grid.appendChild(card);
-    $('#vb-'+sc.id,card).addEventListener('click',function(){doVote(sc.id);});
-    var scene=$('.scene',card);
-    scene.addEventListener('click',function(){openLightbox(sceneLbItems(),i);});
-    scene.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(sceneLbItems(),i);}
-    });
-  });
-  bindImgFade(grid);
-}
-function doVote(id){
-  if(votedMap[id])return;
-  votedMap[id]=1;lsSet('tut_votes',votedMap);
-  var sc=null;SCENES.forEach(function(x){if(x.id===id)sc=x;});
-  $('#vc-'+id).innerHTML='<b>'+getVotes(id)+'</b> 票';
-  var btn=$('#vb-'+id);btn.disabled=true;btn.textContent='已投下神聖一票 ✓';
-  var card=$('#card-'+id);card.classList.remove('pop');
-  void card.offsetWidth;card.classList.add('pop');
-  toast('已投給「'+sc.name+'」！感謝你的神聖一票 🎉');
-  renderRank();refreshStats(false);
-}
-function renderRank(){
-  var sorted=SCENES.map(function(sc){return {name:sc.name,v:getVotes(sc.id)};})
-    .sort(function(a,b){return b.v-a.v;}).slice(0,3);
-  var medals=['金賞','銀賞','銅賞'];
-  $('#rankList').innerHTML=sorted.map(function(r,i){
-    return '<div class="rank-item r'+(i+1)+'"><div class="place">'+medals[i]+'・No.'+(i+1)+'</div>'+
-      '<div class="nm">'+r.name+'</div><div class="vt">目前 '+r.v+' 票</div></div>';
-  }).join('');
-}
-renderScenes();renderRank();
 bindImgFade(document);
 
 /* ---------- Section 4 回憶相簿牆 ---------- */
@@ -1161,71 +1070,73 @@ $('#noteForm').addEventListener('submit',function(e){
   wall.scrollIntoView({behavior:'smooth',block:'center'});
 });
 
-/* ---------- Section 5 講座 ---------- */
+/* ---------- Section 5 講座主題票選（2026-10-10：先收集願望，不排日期、不報名） ---------- */
 var TALKS=[
-  {id:'t1',no:'#01',title:'記憶開箱：南應十景票選 LIVE',desc:'十景票選結果現場揭曉，一起倒數誰是南應人心中的 No.1。',when:'2026/11/11（三）19:30–21:00',dur:'時長 90 分鐘',tags:['十景現場揭票','校友連線說故事']},
-  {id:'t2',no:'#02',title:'從家專到南應：跨越一甲子的女子學校傳奇',desc:'走過一甲子的校園故事，由資深校友親自說給你聽。',when:'2026/11/18（三）19:30–21:00',dur:'時長 90 分鐘',tags:['資深校友講古','旗袍課老照片募集']},
-  {id:'t3',no:'#03',title:'設計×藝術學院之夜：爆肝人的同學會',desc:'設計人與藝術人的深夜同學會，作品與鬼故事齊飛。',when:'2026/11/25（三）19:30–21:00',dur:'時長 90 分鐘',tags:['作品即興接龍','鬼故事大賽']},
-  {id:'t4',no:'#04',title:'南應人的商務資源課：校友網絡怎麼用',desc:'把校友網絡變成你的商務籌碼，資源一次看個夠。',when:'2026/12/2（三）19:30–21:00',dur:'時長 90 分鐘',tags:['商務團隊資源大公開','一對一職涯媒合']}
+  {id:'t1',no:'#01',title:'記憶開箱：南應十景票選 LIVE',desc:'十景票選結果現場揭曉，一起倒數誰是南應人心中的 No.1。',tags:['十景現場揭票','校友連線說故事']},
+  {id:'t2',no:'#02',title:'從家專到南應：跨越一甲子的女子學校傳奇',desc:'走過一甲子的校園故事，由資深校友親自說給你聽。',tags:['資深校友講古','旗袍課老照片募集']},
+  {id:'t3',no:'#03',title:'設計×藝術學院之夜：爆肝人的同學會',desc:'設計人與藝術人的深夜同學會，作品與鬼故事齊飛。',tags:['作品即興接龍','鬼故事大賽']},
+  {id:'t4',no:'#04',title:'南應人的商務資源課：校友網絡怎麼用',desc:'把校友網絡變成你的商務籌碼，資源一次看個夠。',tags:['商務團隊資源大公開','一對一職涯媒合']}
 ];
-var regMap=lsGet('tut_regs',{});
+var POLL_API='/api/works/poll/tut-memory';
+var pollCounts={};
+var myVotes=lsGet('tut_talk_votes',{});
+var voterId=lsGet('tut_voter','');
+if(!voterId){
+  voterId='v'+Math.random().toString(36).slice(2,12)+Date.now().toString(36);
+  lsSet('tut_voter',voterId);
+}
 function renderTalks(){
   var wrap=$('#talkCards');wrap.innerHTML='';
-  TALKS.forEach(function(t,i){
-    var reg=!!regMap[t.id];
+  TALKS.forEach(function(t){
+    var mine=!!myVotes[t.id];
+    var n=pollCounts[t.id];
+    var cnt=(typeof n==='number')?(n>0?'<b>'+n+'</b> 人想聽':'成為第一個想聽的人'):'&nbsp;';
     var el=document.createElement('article');
     el.className='talk';
     el.innerHTML='<div class="stamp"><span>'+t.no.replace('#','')+'</span></div>'+
       '<div class="no">'+t.no+'</div><h3>《'+t.title+'》</h3><p class="desc">'+t.desc+'</p>'+
-      '<div class="when">'+t.when+'<br><small style="font-weight:400;color:var(--muted);">'+t.dur+'</small></div>'+
       '<div class="tags">'+t.tags.map(function(g){return '<span class="tag">'+g+'</span>';}).join('')+'</div>'+
-      '<button class="btn '+(reg?'btn-outline':'btn-primary')+'" id="rb-'+t.id+'"'+(reg?' disabled':'')+'> '+
-      (reg?'已報名 ✓':'我要報名')+'</button>';
+      '<div class="want-count" id="wc-'+t.id+'">'+cnt+'</div>'+
+      '<button class="btn '+(mine?'btn-outline':'btn-primary')+'" id="rb-'+t.id+'"'+(mine?' disabled':'')+'>'+
+      (mine?'我想聽這個 ✓':'我想聽這個')+'</button>';
     wrap.appendChild(el);
-    $('#rb-'+t.id,el).addEventListener('click',function(){openModal(t.id);});
+    $('#rb-'+t.id,el).addEventListener('click',function(){voteTalk(t.id);});
   });
 }
-renderTalks();
+function loadPoll(){
+  fetch(POLL_API).then(function(r){return r.json();}).then(function(d){
+    if(d&&d.ok){pollCounts=d.counts||{};renderTalks();}
+  }).catch(function(){});
+}
+function voteTalk(id){
+  if(myVotes[id])return;
+  fetch(POLL_API+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({option:id,voter:voterId})})
+    .then(function(r){return r.json();}).then(function(d){
+      if(d&&d.ok){
+        myVotes[id]=1;lsSet('tut_talk_votes',myVotes);
+        pollCounts=d.counts||pollCounts;renderTalks();
+        toast('收到！謝謝您投下想聽的一票 🎉');
+      }else{toast((d&&d.error)||'投票沒成功，請稍後再試');}
+    }).catch(function(){toast('網路不太穩，請稍後再試');});
+}
+renderTalks();loadPoll();
 
-/* ---------- Modal ---------- */
-var mask=$('#modalMask'),modalBody=$('#modalBody');
-var modalHTML=modalBody.innerHTML;
-function buildChecks(preId){
-  $('#regChecks').innerHTML=TALKS.map(function(t){
-    return '<label class="check-item"><input type="checkbox" name="talkPick" value="'+t.id+'"'+(t.id===preId?' checked':'')+
-      '> <span>'+t.no+'《'+t.title+'》<br><small style="color:var(--muted);">'+t.when+'</small></span></label>';
-  }).join('');
-}
-function openModal(preId){
-  modalBody.innerHTML=modalHTML;
-  buildChecks(preId);
-  $('#modalClose').addEventListener('click',closeModal);
-  $('#regForm').addEventListener('submit',submitReg);
-  mask.classList.add('show');
-  document.body.style.overflow='hidden';
-  setTimeout(function(){var f=$('#rName');if(f)f.focus();},80);
-}
-function closeModal(){
-  mask.classList.remove('show');
-  document.body.style.overflow='';
-}
-mask.addEventListener('click',function(e){if(e.target===mask)closeModal();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mask.classList.contains('show'))closeModal();});
-function submitReg(e){
+$('#wishForm').addEventListener('submit',function(e){
   e.preventDefault();
-  var name=$('#rName').value.trim(),email=$('#rEmail').value.trim();
-  var picks=$$('input[name=talkPick]:checked').map(function(c){return c.value;});
-  if(!name){toast('請填寫姓名');$('#rName').focus();return;}
-  if(!email||email.indexOf('@')<0){toast('請填寫有效的 Email');$('#rEmail').focus();return;}
-  if(!picks.length){toast('請至少勾選一場講座');return;}
-  picks.forEach(function(id){regMap[id]=1;});
-  lsSet('tut_regs',regMap);
-  modalBody.innerHTML='<div class="modal-success"><div class="big">🎉</div><h4>報名成功！</h4>'+
-    '<p>上線連結將於行前通知寄至你的 Email<br>我們線上見！</p></div>';
-  renderTalks();
-  setTimeout(closeModal,2200);
-  toast('報名成功！上線連結將於行前通知 ✉️');
-}
+  var text=$('#wishText').value.trim(),out=$('#wishOut'),btn=$('#wishBtn');
+  if(text.length<2){out.textContent='請先寫下您想聽的主題喔';$('#wishText').focus();return;}
+  btn.disabled=true;out.textContent='送出中⋯';
+  fetch(POLL_API+'/suggest',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({suggestion:text,name:$('#wishName').value.trim(),website:$('#wishWebsite').value})})
+    .then(function(r){return r.json();}).then(function(d){
+      btn.disabled=false;
+      if(d&&d.ok){
+        $('#wishText').value='';
+        out.textContent='收到了！謝謝您的願望，校友會會參考大家的想法來安排講座 💌';
+      }else{out.textContent=(d&&d.error)||'送出沒成功，請稍後再試';}
+    }).catch(function(){btn.disabled=false;out.textContent='網路不太穩，請稍後再試';});
+});
 
 /* ---------- Section 6 入會 ---------- */
 var joined=false;
