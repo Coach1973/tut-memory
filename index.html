@@ -354,6 +354,27 @@ button{font-family:inherit;cursor:pointer;}
 .biz-list a.nm{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--note-yellow);}
 .biz-list a.nm:hover,.biz-list a.tt-go:hover{color:var(--note-yellow);}
 .biz-list a.tt-go{color:var(--note-yellow);text-decoration:none;font-weight:700;white-space:nowrap;}
+/* 理監事校友名單：版型照 mentor100（AI 百人導師）——照片在上、名字、職稱、簡介按鈕，點開看完整簡介與連結 */
+.bd-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;}
+.bd-card{background:rgba(255,253,247,.08);border:1.5px solid rgba(255,253,247,.4);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;}
+.bd-photo{width:100%;aspect-ratio:5/4;overflow:hidden;background:rgba(255,253,247,.12);}
+.bd-photo img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+.bd-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:64px;color:var(--note-yellow);background:linear-gradient(160deg,rgba(255,253,247,.18),rgba(255,253,247,.04));}
+.bd-info{padding:18px 18px 20px;text-align:center;flex:1;display:flex;flex-direction:column;}
+.bd-info h3{font-family:var(--serif);font-weight:900;font-size:22px;color:#FFFDF7;margin:0 0 6px;}
+.bd-title{font-size:20px;line-height:1.5;color:rgba(255,253,247,.85);flex:1;}
+.bd-btn{margin:16px auto 0;display:inline-flex;align-items:center;padding:8px 24px;border-radius:20px;border:none;background:var(--note-yellow);color:var(--ink-green);font-family:inherit;font-weight:900;font-size:20px;cursor:pointer;transition:transform .2s;}
+.bd-btn:hover,.bd-btn:focus-visible{transform:scale(1.05);}
+.bd-ov{display:none;position:fixed;inset:0;background:rgba(12,15,22,.75);z-index:260;align-items:center;justify-content:center;padding:20px;}
+.bd-ov.open{display:flex;}
+.bd-modal{background:var(--paper);color:var(--fg);border-radius:16px;max-width:560px;width:100%;max-height:82vh;overflow-y:auto;padding:30px 28px;}
+.bd-modal h3{font-family:var(--serif);font-weight:900;font-size:26px;margin:0 0 6px;}
+.bd-modal .bd-sub{color:var(--accent);font-size:20px;font-weight:700;margin:0 0 16px;}
+.bd-modal p{font-size:20px;line-height:1.8;margin:0 0 14px;}
+.bd-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.bd-links a{display:inline-block;padding:6px 16px;border-radius:18px;border:1.5px solid var(--ink-green);color:var(--ink-green);font-size:20px;font-weight:700;text-decoration:none;}
+.bd-links a:hover,.bd-links a:focus-visible{background:var(--ink-green);color:#FFFDF7;}
+.bd-close{margin-top:20px;width:100%;padding:12px;border:none;border-radius:8px;background:var(--ink-green);color:#FFFDF7;font-family:inherit;font-size:20px;font-weight:700;cursor:pointer;}
 .join-btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
 .btn-support{background:#FFFDF7;color:var(--accent);}
 .btn-support.pop{animation:supportPop .35s ease;}
@@ -756,12 +777,12 @@ button{font-family:inherit;cursor:pointer;}
         <p data-lvt-eid="1a43f46531">商務媒合、經營諮詢、合作案對接，校友的生意，優先找校友。</p>
         <span class="res-more">點開看有哪些夥伴 ›</span>
       </button>
-      <a class="res-card" href="https://event.bymyway.com/tut/" target="_blank" rel="noopener" data-lvt-eid="6692c39665">
-        <span class="ic" data-lvt-eid="d4863b4ff6">💛</span>
-        <h3 data-lvt-eid="d4937158d7">終身校友網絡</h3>
-        <p data-lvt-eid="555e2d8a79">海內外分會、歷屆同學聯絡網，一入會，就是一輩子的南應人。</p>
-        <span class="res-more">前往校友會召集令 ›</span>
-      </a>
+      <button type="button" class="res-card" id="resBoard" aria-expanded="false" aria-controls="resPanel">
+        <span class="ic">🎓</span>
+        <h3>理監事校友名單</h3>
+        <p>認識南應校友會的理監事校友們，點開看每一位的照片與簡介。</p>
+        <span class="res-more">點開看有哪些校友 ›</span>
+      </button>
     </div>
     <div class="res-panel" id="resPanel" hidden aria-live="polite"></div>
     <div class="join-cta-wrap reveal" data-lvt-eid="58d58098f7">
@@ -1228,8 +1249,36 @@ var EXT_LINKS=[
   ['中華網紅協會','','https://event.bymyway.com/cica/'],
   ['中華新媒體影音發展協會','','https://event.bymyway.com/curated/nmda/']
 ];
+/* 理監事校友名單（格式同 AI 百人導師 mentor100）：每人一行。要補資料就改那一行：
+   title 職稱／單位；bio 簡介（要分段就在中間放 \n\n）；photo 照片路徑，例如 'images_web/board/王佩茹.jpg'（沒放照片會顯示姓名首字）；
+   links 連結，例如 [{label:'臉書',url:'https://…'}]。簡介跟連結都空的人，卡片上不會出現「簡介」按鈕。 */
+var BOARD=[
+  {name:'王佩茹',title:'',bio:'',photo:'',links:[]},
+  {name:'楊孟薰',title:'',bio:'',photo:'',links:[]},
+  {name:'陳佩君',title:'',bio:'',photo:'',links:[]},
+  {name:'謝念均',title:'',bio:'',photo:'',links:[]},
+  {name:'許山本美道子',title:'',bio:'',photo:'',links:[]},
+  {name:'王佑文',title:'',bio:'',photo:'',links:[]},
+  {name:'劉上維',title:'',bio:'',photo:'',links:[]},
+  {name:'邱鈺涵',title:'',bio:'',photo:'',links:[]},
+  {name:'林泓丞',title:'',bio:'',photo:'',links:[]},
+  {name:'曾智美',title:'',bio:'',photo:'',links:[]},
+  {name:'陳沛岺',title:'',bio:'',photo:'',links:[]},
+  {name:'潘皓瑋',title:'',bio:'',photo:'',links:[]},
+  {name:'何冠忻',title:'',bio:'',photo:'',links:[]},
+  {name:'林惠雯',title:'',bio:'',photo:'',links:[]},
+  {name:'彭韻錚',title:'',bio:'',photo:'',links:[]},
+  {name:'邱錦秀',title:'',bio:'',photo:'',links:[]},
+  {name:'顏妙青',title:'',bio:'',photo:'',links:[]},
+  {name:'金巧玲',title:'',bio:'',photo:'',links:[]},
+  {name:'陳孟珩',title:'',bio:'',photo:'',links:[]},
+  {name:'楊志芳',title:'',bio:'',photo:'',links:[]},
+  {name:'吳泰良',title:'',bio:'',photo:'',links:[]},
+  {name:'郭怡淳',title:'',bio:'',photo:'',links:[]},
+  {name:'孫熙閑',title:'',bio:'',photo:'',links:[]}
+];
 (function(){
-  var panel=$('#resPanel'),bExt=$('#resExt'),bBiz=$('#resBiz'),openKey='';
+  var panel=$('#resPanel'),bExt=$('#resExt'),bBiz=$('#resBiz'),bBoard=$('#resBoard'),openKey='';
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   var HTML={
     ext:function(){
@@ -1240,11 +1289,44 @@ var EXT_LINKS=[
     biz:function(){
       return '<h4>專屬商務團隊資源</h4><p class="rp-sub">目前已有 '+BIZ_TEAM.length+' 位夥伴，之後還會持續增加</p><ol class="biz-list" style="list-style:none">'+
         BIZ_TEAM.map(function(p,i){var nm=p[2]?'<a class="nm" href="'+esc(p[2])+'" target="_blank" rel="noopener">'+esc(p[0])+'</a>':'<span class="nm">'+esc(p[0])+'</span>';return '<li><span class="no">'+(i+1)+'</span><span>'+nm+'<span class="tt">'+esc(p[1])+(p[2]?'<a class="tt-go" href="'+esc(p[2])+'" target="_blank" rel="noopener"> ‧ 前往看看 ›</a>':'')+'</span></span></li>';}).join('')+'</ol>';
+    },
+    board:function(){
+      return '<h4>理監事校友名單</h4><p class="rp-sub">目前已有 '+BOARD.length+' 位理監事校友，照片與簡介陸續補上</p><ul class="bd-grid">'+
+        BOARD.map(function(p,i){
+          var pic=p.photo?'<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="bd-ph" aria-hidden="true">'+esc(p.name.charAt(0))+'</div>';
+          var more=(p.bio||(p.links&&p.links.length))?'<button type="button" class="bd-btn" data-i="'+i+'">簡介</button>':'';
+          return '<li class="bd-card"><div class="bd-photo">'+pic+'</div><div class="bd-info"><h3>'+esc(p.name)+'</h3><div class="bd-title">'+esc(p.title||'理監事校友')+'</div>'+more+'</div></li>';
+        }).join('')+'</ul>';
     }
   };
+  /* 簡介視窗（照 mentor100 的 openBio）：姓名、職稱、分段簡介、連結小按鈕 */
+  var ov=document.createElement('div'),lastBtn=null;
+  ov.className='bd-ov';
+  ov.innerHTML='<div class="bd-modal" role="dialog" aria-modal="true" aria-labelledby="bdName"><h3 id="bdName"></h3><div class="bd-sub"></div><div class="bd-bio"></div><div class="bd-links"></div><button type="button" class="bd-close">關閉</button></div>';
+  document.body.appendChild(ov);
+  function closeBio(){ov.classList.remove('open');if(lastBtn){lastBtn.focus();lastBtn=null;}}
+  function openBio(btn){
+    var p=BOARD[+btn.getAttribute('data-i')];if(!p)return;
+    lastBtn=btn;
+    ov.querySelector('#bdName').textContent=p.name;
+    ov.querySelector('.bd-sub').textContent=p.title||'理監事校友';
+    var bioEl=ov.querySelector('.bd-bio'),linkEl=ov.querySelector('.bd-links');
+    bioEl.innerHTML='';linkEl.innerHTML='';
+    (p.bio||'').split(/\n\s*\n/).forEach(function(t){if(t.trim()){var q=document.createElement('p');q.textContent=t.trim();bioEl.appendChild(q);}});
+    (p.links||[]).forEach(function(l){
+      if(!l||!/^https?:\/\//i.test(l.url||''))return;
+      var a=document.createElement('a');a.href=l.url;a.target='_blank';a.rel='noopener';a.textContent=l.label||'連結';linkEl.appendChild(a);
+    });
+    ov.classList.add('open');
+    ov.querySelector('.bd-close').focus();
+  }
+  ov.addEventListener('click',function(e){if(e.target===ov)closeBio();});
+  ov.querySelector('.bd-close').addEventListener('click',closeBio);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))closeBio();});
+  panel.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.bd-btn');if(b)openBio(b);});
   function toggle(key,btn){
     var willOpen=openKey!==key;
-    bExt.setAttribute('aria-expanded','false');bBiz.setAttribute('aria-expanded','false');
+    bExt.setAttribute('aria-expanded','false');bBiz.setAttribute('aria-expanded','false');bBoard.setAttribute('aria-expanded','false');
     if(!willOpen){openKey='';panel.hidden=true;return;}
     openKey=key;panel.innerHTML=HTML[key]();panel.hidden=false;
     btn.setAttribute('aria-expanded','true');
@@ -1252,6 +1334,7 @@ var EXT_LINKS=[
   }
   bExt.addEventListener('click',function(){toggle('ext',bExt);});
   bBiz.addEventListener('click',function(){toggle('biz',bBiz);});
+  bBoard.addEventListener('click',function(){toggle('board',bBoard);});
 
   /* 支持陳佩君：不記 IP、不限次數，按一下加一；先讓畫面跳動，再通知伺服器 */
   var API='/api/works/counter/tut-memory/support-peijun',num=$('#supportNum'),btn=$('#supportBtn'),n=null;
