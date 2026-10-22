@@ -366,6 +366,8 @@ small{font-size:20px;}
 .bd-title{font-size:20px;line-height:1.5;color:rgba(255,253,247,.85);flex:1;}
 .bd-btn{margin:16px auto 0;display:inline-flex;align-items:center;padding:8px 24px;border-radius:20px;border:none;background:var(--note-yellow);color:var(--ink-green);font-family:inherit;font-weight:900;font-size:20px;cursor:pointer;transition:transform .2s;}
 .bd-btn:hover,.bd-btn:focus-visible{transform:scale(1.05);}
+a.bd-btn{text-decoration:none;}
+.bd-claim{margin:0;display:flex;justify-content:center;}
 .bd-ov{display:none;position:fixed;inset:0;background:rgba(12,15,22,.75);z-index:260;align-items:center;justify-content:center;padding:20px;}
 .bd-ov.open{display:flex;}
 .bd-modal{background:var(--paper);color:var(--fg);border-radius:16px;max-width:560px;width:100%;max-height:82vh;overflow-y:auto;padding:30px 28px;}
@@ -1253,9 +1255,10 @@ var EXT_LINKS=[
   ['中華網紅協會','','https://event.bymyway.com/cica/'],
   ['中華新媒體影音發展協會','','https://event.bymyway.com/curated/nmda/']
 ];
-/* 理監事校友名單（格式同 AI 百人導師 mentor100）：每人一行。要補資料就改那一行：
-   title 職稱／單位；bio 簡介（要分段就在中間放 \n\n）；photo 照片路徑，例如 'images_web/board/王佩茹.jpg'（沒放照片會顯示姓名首字）；
-   links 連結，例如 [{label:'臉書',url:'https://…'}]。簡介跟連結都空的人，卡片上不會出現「簡介」按鈕。 */
+/* 理監事校友名單：正本在 event.bymyway.com/tut/team（資料庫），這頁載入時讀 /api/tut/team/board，兩邊同一份（2026-10-23 教練）。
+   下面這份只是備援名單：讀不到那邊時才用，要補照片簡介請到 /tut/team 那邊補，不要改這裡。
+   欄位（同 AI 百人導師 mentor100）：title 職稱／單位；bio 簡介（分段用 \n\n）；photo 照片網址（沒有會顯示姓名首字）；
+   links 連結 [{label:'臉書',url:'https://…'}]。簡介跟連結都空的人，卡片上不會出現「簡介」按鈕。 */
 var BOARD=[
   {name:'王佩茹',title:'',bio:'',photo:'',links:[]},
   {name:'楊孟薰',title:'',bio:'',photo:'',links:[]},
@@ -1295,11 +1298,15 @@ var BOARD=[
         BIZ_TEAM.map(function(p,i){var nm=p[2]?'<a class="nm" href="'+esc(p[2])+'" target="_blank" rel="noopener">'+esc(p[0])+'</a>':'<span class="nm">'+esc(p[0])+'</span>';return '<li><span class="no">'+(i+1)+'</span><span>'+nm+'<span class="tt">'+esc(p[1])+(p[2]?'<a class="tt-go" href="'+esc(p[2])+'" target="_blank" rel="noopener"> ‧ 前往看看 ›</a>':'')+'</span></span></li>';}).join('')+'</ol>';
     },
     board:function(){
-      return '<h4>理監事校友名單</h4><p class="rp-sub">目前已有 '+BOARD.length+' 位理監事校友，照片與簡介陸續補上</p><ul class="bd-grid">'+
+      return '<h4>理監事校友名單</h4><p class="rp-sub">'+(BUILD?'🛠 建置模式（只有您看得到）：每張卡的「✏️ 編輯」可以上傳照片、補職稱和簡介。':'目前已有 '+BOARD.length+' 位理監事校友。名單上有您的名字？點「這是我，補簡介」，上傳照片、寫簡介就上架。')+'</p><ul class="bd-grid">'+
         BOARD.map(function(p,i){
           var pic=p.photo?'<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="bd-ph" aria-hidden="true">'+esc(p.name.charAt(0))+'</div>';
           var more=(p.bio||(p.links&&p.links.length))?'<button type="button" class="bd-btn" data-i="'+i+'">簡介</button>':'';
-          return '<li class="bd-card"><div class="bd-photo">'+pic+'</div><div class="bd-info"><h3>'+esc(p.name)+'</h3><div class="bd-title">'+esc(p.title||'理監事校友')+'</div>'+more+'</div></li>';
+          /* 建置模式（網址帶 ?build=）每張卡都有編輯；一般訪客只有還沒填的座位有「這是我，補簡介」（找到自己的座位→點進去→傳照片寫簡介） */
+          var act='';
+          if(p.edit&&p.edit.indexOf('https://event.bymyway.com/tut/team/edit/')===0){act='<a class="bd-btn" href="'+esc(p.edit)+'" target="_blank" rel="noopener">✏️ 編輯</a>';}
+          else if(p.id&&!p.filled){act='<form class="bd-claim" method="post" action="https://event.bymyway.com/tut/team/claim/'+(+p.id)+'" target="_blank"><button type="submit" class="bd-btn">這是我，補簡介</button></form>';}
+          return '<li class="bd-card"><div class="bd-photo">'+pic+'</div><div class="bd-info"><h3>'+esc(p.name)+'</h3><div class="bd-title">'+esc(p.title||'理監事校友')+'</div>'+more+act+'</div></li>';
         }).join('')+'</ul>';
     }
   };
@@ -1328,6 +1335,16 @@ var BOARD=[
   ov.querySelector('.bd-close').addEventListener('click',closeBio);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))closeBio();});
   panel.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.bd-btn');if(b)openBio(b);});
+  /* 載入時讀一次正本；失敗（離線、網站維修）就維持上面的備援名單。名單開著時讀到了就當場換新 */
+  var BUILD=(location.search.match(/[?&]build=([A-Za-z0-9]+)/)||[])[1]||'';   /* 教練的建置模式專屬連結：網址後面帶 ?build=簽章碼 */
+  fetch('https://event.bymyway.com/api/tut/team/board'+(BUILD?'?build='+BUILD:''),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    if(!Array.isArray(d)||!d.length)return;
+    BOARD=d.filter(function(p){return p&&typeof p.name==='string'&&p.name;}).map(function(p){
+      return {id:+p.id||0,filled:!!p.filled,edit:String(p.edit||''),name:p.name,title:String(p.title||''),bio:String(p.bio||''),
+        photo:/^(https?:\/\/|images_web\/)/.test(p.photo||'')?p.photo:'',links:Array.isArray(p.links)?p.links:[]};
+    });
+    if(openKey==='board'){panel.innerHTML=HTML.board();}
+  }).catch(function(){});
   function toggle(key,btn){
     var willOpen=openKey!==key;
     bExt.setAttribute('aria-expanded','false');bBiz.setAttribute('aria-expanded','false');bBoard.setAttribute('aria-expanded','false');
