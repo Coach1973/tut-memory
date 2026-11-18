@@ -348,6 +348,7 @@ button{font-family:inherit;cursor:pointer;}
 .res-panel .rp-sub{font-size:20px;color:rgba(255,253,247,.8);margin:0 0 18px;}
 .biz-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 22px;}
 .biz-list li{display:flex;gap:12px;align-items:baseline;padding:10px 4px;border-bottom:1px dashed rgba(255,253,247,.3);}
+.biz-list .biz-ph{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;align-self:center;border:2px solid var(--note-yellow);}
 .biz-list .no{font-family:var(--serif);font-weight:900;font-size:20px;color:var(--note-yellow);min-width:2ch;text-align:right;}
 small{font-size:20px;}
 .biz-list .nm{font-weight:900;font-size:20px;color:#FFFDF7;}
@@ -1231,7 +1232,7 @@ var BIZ_TEAM=[
   ['林士民','台南文創協會'],
   ['林家旭','台灣形象設計發展協會'],
   ['李中閔','網紅部落客聯盟協會理事'],
-  ['鄭儷絲','中華網紅協會理事長','https://event.bymyway.com/cica/'],
+  ['鄭儷絲','中華網紅協會理事長','https://event.bymyway.com/cica/','images_web/zheng-lisi.jpg'],
   ['劉雅萍','台南市台灣世界旗袍文化推展聯合會理事長'],
   ['陳彥玲','全球健康發展協會','https://northern-tw.netlify.app/'],
   ['施正益','彰化縣網路購物服務人員職業工會理事長'],
@@ -1294,7 +1295,7 @@ var BOARD=[
     },
     biz:function(){
       return '<h4>專屬商務團隊資源</h4><p class="rp-sub">目前已有 '+BIZ_TEAM.length+' 位夥伴，之後還會持續增加</p><ol class="biz-list" style="list-style:none">'+
-        BIZ_TEAM.map(function(p,i){var nm=p[2]?'<a class="nm" href="'+esc(p[2])+'" target="_blank" rel="noopener">'+esc(p[0])+'</a>':'<span class="nm">'+esc(p[0])+'</span>';return '<li><span class="no">'+(i+1)+'</span><span>'+nm+'<span class="tt">'+esc(p[1])+(p[2]?'<a class="tt-go" href="'+esc(p[2])+'" target="_blank" rel="noopener"> ‧ 前往看看 ›</a>':'')+'</span></span></li>';}).join('')+'</ol>';
+        BIZ_TEAM.map(function(p,i){var nm=p[2]?'<a class="nm" href="'+esc(p[2])+'" target="_blank" rel="noopener">'+esc(p[0])+'</a>':'<span class="nm">'+esc(p[0])+'</span>';var ph=p[3]?'<img class="biz-ph" src="'+esc(p[3])+'" alt="'+esc(p[0])+'" loading="lazy">':'';return '<li><span class="no">'+(i+1)+'</span>'+ph+'<span>'+nm+'<span class="tt">'+esc(p[1])+(p[2]?'<a class="tt-go" href="'+esc(p[2])+'" target="_blank" rel="noopener"> ‧ 前往看看 ›</a>':'')+'</span></span></li>';}).join('')+'</ol>';
     },
     board:function(){
       return '<h4>理監事校友名單</h4><p class="rp-sub">'+(BUILD?'🛠 建置模式（只有您看得到）：每張卡的「✏️ 編輯」可以上傳照片、補職稱和簡介。':'目前已有 '+BOARD.length+' 位理監事校友。名單上有您的名字？點「這是我，補簡介」，上傳照片、寫簡介就上架。')+'</p><ul class="bd-grid">'+
